@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-skills</title>
+<meta name="description" content="Claude Code skills for design review, UI checks, token-saving workflows and static deploys.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbf9;
+  --fg: #1c1d1f;
+  --muted: #5b5e63;
+  --rule: #d9dad6;
+  --accent: #1a56b0;
+  --code-bg: #efefeb;
+  --max: 46rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --fg: #e7e7e3;
+    --muted: #a3a7ad;
+    --rule: #2c2f34;
+    --accent: #8fb4ff;
+    --code-bg: #1d1f23;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.6 ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 2rem; }
+nav.toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.15; margin: .2rem 0 .6rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; margin: 0 0 .75rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+p, ul { max-width: var(--max); }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: var(--max); margin: 0 0 1rem; }
+a { color: var(--accent); }
+code { font: .92em ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--code-bg); padding: .08em .3em; border-radius: 4px; }
+pre { background: var(--code-bg); padding: .85rem 1rem; border-radius: 6px; overflow-x: auto; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: .9rem; }
+table.skills { width: 100%; border-collapse: collapse; font-size: .95rem; margin-bottom: .5rem; }
+table.skills th, table.skills td { text-align: left; vertical-align: top; padding: .4rem .6rem .4rem 0; border-bottom: 1px solid var(--rule); }
+table.skills thead th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+table.skills tbody th { font-weight: 400; white-space: nowrap; padding-right: 1rem; }
+table.skills tbody th code { font-size: .9em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+@media (min-width: 60rem) {
+  .wrap { grid-template-columns: 12rem 1fr; align-items: start; }
+  nav.toc { position: sticky; top: 1.25rem; }
+  nav.toc ul { flex-direction: column; gap: .35rem; }
+  .content { min-width: 0; }
+  table.skills tbody th { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#install">Install</a></li>
+<li><a href="#claude-code-details">Claude Code details</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#licences">Licences</a></li>
+</ul>
+</nav>
+<main class="content">
+<header>
+<h1>claude-skills</h1>
+<p class="lead">Claude Code skills for design review, UI checks, token-saving workflows, static deploys and repo hygiene. Each skill is a folder with a <code>SKILL.md</code> file. 103 skills in this collection.</p>
+</header>
+
+<section id="install" aria-labelledby="install-h">
+<h2 id="install-h">Install</h2>
+<p>Copy one skill folder into your global skills directory, then reload skills in Claude Code.</p>
+<pre><code>Copy-Item -Recurse .\skills\&lt;skill-name&gt; $env:USERPROFILE\.claude\skills\</code></pre>
+<p>Run <code>/reload-skills</code> in Claude Code. The design review skills need extra folders. See below.</p>
+</section>
+
+<section id="claude-code-details" aria-labelledby="ccd-h">
+<h2 id="ccd-h">Claude Code details</h2>
+<ul>
+<li>Skills load from <code>~/.claude/skills/&lt;name&gt;/SKILL.md</code>. Only the description is loaded at session start, and the body loads when the skill is used.</li>
+<li>Rules are Markdown files in <code>~/.claude/rules/</code>. A rule with a <code>paths:</code> frontmatter loads only when Claude reads a matching file.</li>
+<li>Skills marked user-invoked only, such as <code>egm-review</code>, run only when you type the command.</li>
+<li>Some skills need external services, API keys or local tools such as FFmpeg. Read each <code>SKILL.md</code> before use.</li>
+</ul>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+<h2 id="skills-h">Skills</h2>
+<nav aria-label="Skill groups" class="groups"><ul><li><a href="#workflow-and-repo">Workflow and repo</a></li><li><a href="#ui-and-design">UI and design</a></li><li><a href="#caveman-and-token-saving-caveman-cloud">Caveman and token-saving (Caveman Cloud)</a></li><li><a href="#added-from-other-repositories">Added from other repositories</a></li><li><a href="#design-review-from-google-elephant-goldfish-model-apache-2-0">Design review (from google/elephant-goldfish-model, Apache 2.0)</a></li><li><a href="#other-skills">Other skills</a></li></ul></nav>
+<section id="workflow-and-repo" aria-labelledby="workflow-and-repo-h">
+<h3 id="workflow-and-repo-h">Workflow and repo</h3>
+<table class="skills"><thead><tr><th scope="col">Skill</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>build-flow</code></th><td>Idea-to-deploy workflow for static apps, one stage at a time</td></tr>
+<tr><th scope="row"><code>plan-to-file</code></th><td>Writes a short <code>PLAN.md</code> before coding</td></tr>
+<tr><th scope="row"><code>repo-scout</code></th><td>Forked repo search returning a 5-line summary</td></tr>
+<tr><th scope="row"><code>root-cause-tracing</code></th><td>Traces a bug back to its origin before fixing</td></tr>
+<tr><th scope="row"><code>scoped-edit</code></th><td>Minimal edits to named files only</td></tr>
+<tr><th scope="row"><code>surgical-patch</code></th><td>Narrowest-layer bug fixes</td></tr>
+<tr><th scope="row"><code>safe-refactor</code></th><td>Behaviour-preserving restructuring</td></tr>
+<tr><th scope="row"><code>migration</code></th><td>Reversible schema, API, or config transitions</td></tr>
+<tr><th scope="row"><code>lean-build</code></th><td>Scoped feature builds with an explicit stop condition</td></tr>
+<tr><th scope="row"><code>investigate-first</code></th><td>Diagnoses ambiguous failures before editing</td></tr>
+<tr><th scope="row"><code>verify-and-stop</code></th><td>Proves acceptance criteria with the smallest sufficient checks</td></tr>
+<tr><th scope="row"><code>handoff</code></th><td>Compact summary for <code>/clear</code> (manual only)</td></tr>
+<tr><th scope="row"><code>summarize-changes</code></th><td>Summarizes <code>git diff</code> and drafts a commit message</td></tr>
+<tr><th scope="row"><code>static-deploy</code></th><td>Pre-flight checks, then GitHub Pages or Cloudflare Pages deploy</td></tr>
+<tr><th scope="row"><code>smoke-test</code></th><td>Playwright smoke test of a local static app</td></tr>
+<tr><th scope="row"><code>domain-brainstormer</code></th><td>Short domain name ideas</td></tr>
+<tr><th scope="row"><code>caveman</code></th><td>Terse replies to save output tokens</td></tr>
+</tbody></table>
+</section>
+<section id="ui-and-design" aria-labelledby="ui-and-design-h">
+<h3 id="ui-and-design-h">UI and design</h3>
+<table class="skills"><thead><tr><th scope="col">Skill</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>ui-rules</code></th><td>Checks screens against spacing, colour, mobile and dashboard rules</td></tr>
+<tr><th scope="row"><code>ui-ux-pro-max</code></th><td>Design intelligence: styles, palettes, fonts, UX guidelines</td></tr>
+<tr><th scope="row"><code>ui-styling</code></th><td>shadcn/ui, Radix and Tailwind components and themes</td></tr>
+<tr><th scope="row"><code>impeccable</code></th><td>Design, critique, audit and polish for frontend work</td></tr>
+<tr><th scope="row"><code>taste-skill</code></th><td>Distinctive websites and dashboards, with a Stop-time gate hook</td></tr>
+<tr><th scope="row"><code>taste-copywriting</code></th><td>Plain-language interface copy</td></tr>
+<tr><th scope="row"><code>web-design-guidelines</code></th><td>Web Interface Guidelines compliance review</td></tr>
+<tr><th scope="row"><code>immersive-section</code></th><td>Scroll-driven 3D website section</td></tr>
+<tr><th scope="row"><code>instalanding-ref</code></th><td>Pointer to an external landing-page reference</td></tr>
+<tr><th scope="row"><code>design</code></th><td>Umbrella skill for logos, CIP, slides, banners, icons, social images</td></tr>
+<tr><th scope="row"><code>design-system</code></th><td>Design tokens and component specifications</td></tr>
+<tr><th scope="row"><code>brand</code></th><td>Brand voice, identity and asset management</td></tr>
+<tr><th scope="row"><code>banner-design</code></th><td>Banner design across social, ads, web and print</td></tr>
+<tr><th scope="row"><code>slides</code></th><td>HTML presentations with Chart.js</td></tr>
+<tr><th scope="row"><code>diagram-design</code></th><td>Diagrams and charts (50+ types), plus draw.io, Mermaid, Excalidraw and PlantUML import</td></tr>
+<tr><th scope="row"><code>webapp-testing</code></th><td>Playwright testing of local web apps</td></tr>
+<tr><th scope="row"><code>frontend-design</code></th><td>Distinctive frontend design (Anthropic)</td></tr>
+<tr><th scope="row"><code>web-artifacts-builder</code></th><td>Multi-component HTML artifacts with React and shadcn/ui (Anthropic)</td></tr>
+<tr><th scope="row"><code>mcp-builder</code></th><td>Guide for building MCP servers (Anthropic)</td></tr>
+</tbody></table>
+</section>
+<section id="caveman-and-token-saving-caveman-cloud" aria-labelledby="caveman-and-token-saving-caveman-cloud-h">
+<h3 id="caveman-and-token-saving-caveman-cloud-h">Caveman and token-saving (Caveman Cloud)</h3>
+<table class="skills"><thead><tr><th scope="col">Skill</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>caveman-help</code></th><td>Reference card for the caveman skills</td></tr>
+<tr><th scope="row"><code>caveman-commit</code></th><td>Terse Conventional Commits messages</td></tr>
+<tr><th scope="row"><code>caveman-review</code></th><td>One-line code review comments</td></tr>
+<tr><th scope="row"><code>caveman-compress</code></th><td>Compresses memory files. <strong>Sends file text to a model provider.</strong></td></tr>
+<tr><th scope="row"><code>caveman-stats</code></th><td>Session usage report</td></tr>
+<tr><th scope="row"><code>caveman-setup</code></th><td>Wires a repo through the Caveman Cloud gateway. <strong>Sends LLM traffic to an outside service.</strong></td></tr>
+<tr><th scope="row"><code>caveman-discover</code></th><td>Labels LLM workflows for spend tracking</td></tr>
+<tr><th scope="row"><code>caveman-evidence-review</code></th><td>Read-only review of Caveman Cloud evidence</td></tr>
+<tr><th scope="row"><code>caveman-explore</code></th><td>Read-only repo explorer</td></tr>
+<tr><th scope="row"><code>caveman-learn</code></th><td>Acts on a token-cost report, with per-edit consent</td></tr>
+<tr><th scope="row"><code>caveman-manage</code></th><td>Read-only experiment lifecycle review</td></tr>
+<tr><th scope="row"><code>caveman-optimize</code></th><td>Paired evaluation of optimization observations</td></tr>
+<tr><th scope="row"><code>cavecrew</code></th><td>Delegation guide for compressed subagents</td></tr>
+<tr><th scope="row"><code>headroom</code></th><td>Compresses LLM context before calls</td></tr>
+<tr><th scope="row"><code>megacave</code></th><td>Classical Chinese caveman mode (manual only)</td></tr>
+<tr><th scope="row"><code>ultracave</code></th><td>Maximum-compression caveman mode (manual only)</td></tr>
+</tbody></table>
+</section>
+<section id="added-from-other-repositories" aria-labelledby="added-from-other-repositories-h">
+<h3 id="added-from-other-repositories-h">Added from other repositories</h3>
+<table class="skills"><thead><tr><th scope="col">Skill</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>token-optimization</code></th><td>Cuts Claude Code token costs (cache, context, model choice, verbose output)</td></tr>
+<tr><th scope="row"><code>skill-factory</code></th><td>Creates, reviews and validates skills, with a validator script</td></tr>
+<tr><th scope="row"><code>claude-token-efficient</code></th><td>Lean-response rules, applied on request</td></tr>
+<tr><th scope="row"><code>antialgorithm</code></th><td>Pushes past generic creative choices (ideas, names, layouts)</td></tr>
+<tr><th scope="row"><code>visualize</code></th><td>Self-contained HTML decks, dashboards, diagrams and infographics</td></tr>
+<tr><th scope="row"><code>scrolltide-ai-studio</code></th><td>Scroll-driven websites and prompts for AI site builders</td></tr>
+<tr><th scope="row"><code>sprite-stacking</code></th><td>Rotatable fake-3D pixel-art sprites</td></tr>
+<tr><th scope="row"><code>claude-shorts</code> (name <code>shorts</code>)</th><td>Short clips from long videos (needs FFmpeg and Whisper)</td></tr>
+<tr><th scope="row"><code>design-md-library</code></th><td>252 brand design-system references, loaded on demand</td></tr>
+<tr><th scope="row"><code>ponytail</code></th><td>Smallest complete change for coding tasks, with a one-read reply (MIT, DietrichGebert/ponytail)</td></tr>
+<tr><th scope="row"><code>unslop</code></th><td>Finds and removes AI writing patterns in prose (no LICENSE file upstream, see NOTICE.md)</td></tr>
+</tbody></table>
+</section>
+<section id="design-review-from-google-elephant-goldfish-model-apache-2-0" aria-labelledby="design-review-from-google-elephant-goldfish-model-apache-2-0-h">
+<h3 id="design-review-from-google-elephant-goldfish-model-apache-2-0-h">Design review (from google/elephant-goldfish-model, Apache 2.0)</h3>
+<table class="skills"><thead><tr><th scope="col">Skill</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>egm-review</code></th><td>five-stage design review with fresh-context reviewers (user-invoked only)</td></tr>
+<tr><th scope="row"><code>egm-review-loop</code></th><td>runs a configured group of reviewers on one review task</td></tr>
+<tr><th scope="row"><code>egm-resolve</code></th><td>classifies review findings and applies approved edits</td></tr>
+</tbody></table>
+<p>These skills read the shared <code>agents/</code>, <code>resources/</code>, <code>docs/</code> and <code>TESTING.md</code> at the repo root. Copy those folders with them, not the skill folders alone.</p>
+</section>
+<section id="other-skills" aria-labelledby="other-skills-h">
+<h3 id="other-skills-h">Other skills</h3>
+<table class="skills"><thead><tr><th scope="col">Skill</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>academy-guide</code></th><td>Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claud</td></tr>
+<tr><th scope="row"><code>algorithmic-art</code></th><td>Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.</td></tr>
+<tr><th scope="row"><code>artifacts-builder</code></th><td>Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui).</td></tr>
+<tr><th scope="row"><code>brand-guidelines</code></th><td>Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel.</td></tr>
+<tr><th scope="row"><code>canvas-design</code></th><td>Create beautiful visual art in .png and .pdf documents using design philosophy.</td></tr>
+<tr><th scope="row"><code>changelog-generator</code></th><td>Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly re</td></tr>
+<tr><th scope="row"><code>claude-api</code></th><td>Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.</td></tr>
+<tr><th scope="row"><code>competitive-ads-extractor</code></th><td>Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand what messaging, problems, and creative approaches are working.</td></tr>
+<tr><th scope="row"><code>connect</code></th><td>Connect Claude to any app.</td></tr>
+<tr><th scope="row"><code>connect-apps</code></th><td>Connect Claude to external apps like Gmail, Slack, GitHub.</td></tr>
+<tr><th scope="row"><code>content-research-writer</code></th><td>Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on each section.</td></tr>
+<tr><th scope="row"><code>developer-growth-analysis</code></th><td>Analyzes your recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNews, and aut</td></tr>
+<tr><th scope="row"><code>discernment-nudge</code></th><td>After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails, estimates</td></tr>
+<tr><th scope="row"><code>doc-coauthoring</code></th><td>Guide users through a structured workflow for co-authoring documentation.</td></tr>
+<tr><th scope="row"><code>docx</code></th><td>Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files).</td></tr>
+<tr><th scope="row"><code>domain-name-brainstormer</code></th><td>Generates creative domain name ideas for your project and checks availability across multiple TLDs (.com, .io, .dev, .ai, etc.).</td></tr>
+<tr><th scope="row"><code>egm-resolve</code></th><td>The Elephant resolution skill.</td></tr>
+<tr><th scope="row"><code>egm-review</code></th><td>Orchestrates the EGM Goldfish Review Protocol.</td></tr>
+<tr><th scope="row"><code>egm-review-loop</code></th><td>Executes the Antagonistic-Review process from the Elephant-Goldfish Model (EGM) via an automated multi-agent review loop to audit documents against qualitative standards and struct</td></tr>
+<tr><th scope="row"><code>file-organizer</code></th><td>Intelligently organizes your files and folders across your computer by understanding context, finding duplicates, suggesting better structures, and automating cleanup tasks.</td></tr>
+<tr><th scope="row"><code>image-enhancer</code></th><td>Improves the quality of images, especially screenshots, by enhancing resolution, sharpness, and clarity.</td></tr>
+<tr><th scope="row"><code>internal-comms</code></th><td>A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use.</td></tr>
+<tr><th scope="row"><code>invoice-organizer</code></th><td>Automatically organizes invoices and receipts for tax preparation by reading messy files, extracting key information, renaming them consistently, and sorting them into logical fold</td></tr>
+<tr><th scope="row"><code>langsmith-fetch</code></th><td>Debug LangChain and LangGraph agents by fetching execution traces from LangSmith Studio.</td></tr>
+<tr><th scope="row"><code>lead-research-assistant</code></th><td>Identifies high-quality leads for your product or service by analyzing your business, searching for target companies, and providing actionable contact strategies.</td></tr>
+<tr><th scope="row"><code>meeting-insights-analyzer</code></th><td>Analyzes meeting transcripts and recordings to uncover behavioral patterns, communication insights, and actionable feedback.</td></tr>
+<tr><th scope="row"><code>pdf</code></th><td>Use this skill whenever the user wants to do anything with PDF files.</td></tr>
+<tr><th scope="row"><code>playwright-cli</code></th><td>Automate browser interactions, test web pages and work with Playwright tests.</td></tr>
+<tr><th scope="row"><code>pptx</code></th><td>Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both.</td></tr>
+<tr><th scope="row"><code>raffle-winner-picker</code></th><td>Picks random winners from lists, spreadsheets, or Google Sheets for giveaways, raffles, and contests.</td></tr>
+<tr><th scope="row"><code>skill-creator</code></th><td>Create new skills, modify and improve existing skills, and measure skill performance.</td></tr>
+<tr><th scope="row"><code>skill-share</code></th><td>A skill that creates new Claude skills and automatically shares them on Slack using Rube for seamless team collaboration and skill discovery.</td></tr>
+<tr><th scope="row"><code>slack-gif-creator</code></th><td>Knowledge and utilities for creating animated GIFs optimized for Slack.</td></tr>
+<tr><th scope="row"><code>tailored-resume-generator</code></th><td>Analyzes job descriptions and generates tailored resumes that highlight relevant experience, skills, and achievements to maximize interview chances</td></tr>
+<tr><th scope="row"><code>template-skill</code></th><td>Replace with description of the skill and when Claude should use it.</td></tr>
+<tr><th scope="row"><code>theme-factory</code></th><td>Toolkit for styling artifacts with a theme.</td></tr>
+<tr><th scope="row"><code>twitter-algorithm-optimizer</code></th><td>Analyze and optimize tweets for maximum reach using Twitter's open-source algorithm insights.</td></tr>
+<tr><th scope="row"><code>video-downloader</code></th><td>Download YouTube videos with customizable quality and format options.</td></tr>
+<tr><th scope="row"><code>wifi-optimizer</code></th><td>Diagnose (on Windows, macOS or Linux) slow or intermittent Wi-Fi buffering, latency spikes, AWDL or Wi-Fi Direct off-channel hopping, VPN or DNS trouble, lag, packet loss, jitter,</td></tr>
+<tr><th scope="row"><code>xlsx</code></th><td>Use this skill any time a spreadsheet file is the primary input or output.</td></tr>
+</tbody></table>
+<p>These folders have no row in the tables above. Each description comes from the skill's own <code>SKILL.md</code>.</p>
+</section>
+</section>
+
+<section id="licences" aria-labelledby="lic-h">
+<h2 id="lic-h">Licences</h2>
+<p>Several skills come from other authors. <a href="https://github.com/lance6x5/claude-skills/blob/main/NOTICE.md">NOTICE.md</a> lists each source. The upstream licence files are in <code>licenses/</code>. No licence is set for this collection yet. Each third-party skill keeps the licence of its source.</p>
+</section>
+</main>
+</div>
+<footer class="wrap" style="display:block">
+<p><a href="https://github.com/lance6x5/claude-skills">Source on GitHub</a></p>
+</footer>
+</body>
+</html>
